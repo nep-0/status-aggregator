@@ -1,0 +1,18 @@
+services:
+  status-aggregator:
+    image: ghcr.io/nep-0/status-aggregator:latest
+    restart: unless-stopped
+    command: ["-config", "/etc/status-aggregator/config.yaml"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # Optional: omit for ntfy servers that allow unauthenticated publishing.
+      NTFY_PUBLISH_TOKEN: ${NTFY_PUBLISH_TOKEN:-}
+      CODEX_RUNTIME_TOKEN_SHA256: ${CODEX_RUNTIME_TOKEN_SHA256:?set CODEX_RUNTIME_TOKEN_SHA256}
+      BACKUP_TOKEN_SHA256: ${BACKUP_TOKEN_SHA256:?set BACKUP_TOKEN_SHA256}
+    volumes:
+      - ./config.yaml:/etc/status-aggregator/config.yaml:ro
+      - status-data:/var/lib/status-aggregator
+
+volumes:
+  status-data:

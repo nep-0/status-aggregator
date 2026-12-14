@@ -1,0 +1,22 @@
+# Local configuration and secrets
+/config.yaml
+/*.env
+.env
+.env.*
+!.env.example
+
+# SQLite state
+*.db
+*.db-shm
+*.db-wal
+
+# Build outputs
+/status-aggregator
+/dist/
+
+# Go workspace and editor files
+go.work
+go.work.sum
+.vscode/
+.idea/
+.DS_Store

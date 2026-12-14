@@ -1,0 +1,35 @@
+server:
+  listen: "127.0.0.1:8080"
+  # Terminate HTTPS at a trusted reverse proxy before exposing the API.
+
+database:
+  path: "status.db"
+
+retention: "24h"
+
+ntfy:
+  base_url: "https://ntfy.sh"
+  # Store the ntfy publish credential outside this file in production.
+  publish_token: "${NTFY_PUBLISH_TOKEN}"
+
+streams:
+  home:
+    # Generate a random, unique topic name; the name acts as a bearer secret.
+    topic: "status-home-7f3c9a2e5d814b60a1c8f2496e0d3b72"
+    # Device subscriptions are configured out of band, not discovered via this API.
+  workshop:
+    topic: "status-workshop-b84d12c73f904a6ea1235d8c7f0294ab"
+
+sources:
+  codex-runtime:
+    # SHA-256 hex digests of independently generated random bearer tokens.
+    token_sha256:
+      - "${CODEX_RUNTIME_TOKEN_SHA256}"
+    streams:
+      - home
+      - workshop
+  automation.backup:
+    token_sha256:
+      - "${BACKUP_TOKEN_SHA256}"
+    streams:
+      - home
